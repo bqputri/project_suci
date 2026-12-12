@@ -1,5 +1,5 @@
 // AsramaKu Service Worker (PWA)
-const CACHE_NAME = 'asramaku-pwa-v2';
+const CACHE_NAME = 'asramaku-pwa-v5';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
