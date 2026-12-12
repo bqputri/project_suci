@@ -296,7 +296,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 items-center">
                 <!-- Logo & Brand Name -->
-                <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('rekap')">
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('menu')">
                     <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-pink-400 via-purple-300 to-indigo-300 flex items-center justify-center text-white shadow-lg shadow-pink-300/30 border border-white/60 transform rotate-3 hover:rotate-0 transition-transform">
                         <span class="text-xl">🌸</span>
                     </div>
@@ -478,7 +478,7 @@
 
         <!-- Navigation Tabs -->
         <div class="flex overflow-x-auto space-x-2.5 pb-3 mb-6 no-scrollbar">
-            <button onclick="openAllFeaturesModal()" id="tab-all-features" class="tab-btn btn-bounce px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap bg-gradient-to-r from-purple-500 via-indigo-500 to-pink-500 text-white shadow-md shadow-purple-500/20 hover:opacity-95 transition-all">
+            <button onclick="switchTab('menu')" id="tab-menu" class="tab-btn btn-bounce px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow-md shadow-pink-500/20 transition-all">
                 <i class="fa-solid fa-table-cells-large"></i> Semua Fitur ✨
             </button>
             <button onclick="switchTab('santri')" id="tab-santri" class="tab-btn btn-bounce px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap glass-pill text-slate-700 dark:text-slate-300 hover:bg-white/80 transition-all">
@@ -496,8 +496,8 @@
             <button onclick="switchTab('kedisiplinan')" id="tab-kedisiplinan" class="tab-btn btn-bounce px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap glass-pill text-slate-700 dark:text-slate-300 hover:bg-white/80 transition-all">
                 <i class="fa-solid fa-scale-balanced text-rose-500"></i> Pelanggaran
             </button>
-            <button onclick="switchTab('rekap')" id="tab-rekap" class="tab-btn btn-bounce px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow-md shadow-pink-500/20 transition-all">
-                <i class="fa-solid fa-chart-pie"></i> Rekap & Checklist
+            <button onclick="switchTab('rekap')" id="tab-rekap" class="tab-btn btn-bounce px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap glass-pill text-slate-700 dark:text-slate-300 hover:bg-white/80 transition-all">
+                <i class="fa-solid fa-chart-pie text-emerald-500"></i> Rekap & Checklist
             </button>
         </div>
 
@@ -739,7 +739,7 @@
         </section>
 
         <!-- TAB CONTENT 7: REKAP EVALUASI & CHECKLIST HARIAN -->
-        <section id="content-rekap" class="tab-content block space-y-6">
+        <section id="content-rekap" class="tab-content hidden space-y-6">
             <div class="glass-card p-6 rounded-3xl border border-white/80 dark:border-slate-700 shadow-md space-y-6">
                 <div>
                     <h2 class="text-lg font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
@@ -836,6 +836,232 @@
                 </div>
             </div>
         </section>
+
+        <!-- TAB CONTENT 0: MENU SEMUA FITUR APLIKASI -->
+        <section id="content-menu" class="tab-content block space-y-6">
+            <div class="glass-card rounded-3xl w-full p-5 sm:p-7 shadow-md border border-white/80 dark:border-slate-700 flex flex-col">
+                <!-- Header -->
+                <div class="flex justify-between items-start mb-4 pb-3 border-b border-slate-200/60 dark:border-slate-700/80">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-purple-500 via-pink-500 to-indigo-500 flex items-center justify-center text-white shadow-md shadow-pink-500/20">
+                            <i class="fa-solid fa-table-cells-large text-lg"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-bold text-slate-900 dark:text-slate-100 text-base sm:text-lg flex items-center gap-2">
+                                Semua Fitur AsramaKu
+                                <span class="text-[10px] bg-pink-100 dark:bg-pink-950/80 text-pink-600 dark:text-pink-400 font-bold px-2 py-0.5 rounded-full border border-pink-200 dark:border-pink-800">Lengkap</span>
+                            </h2>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Navigasi lengkap & akses cepat ke seluruh layanan dan modul sistem asrama.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search Bar & Filter -->
+                <div class="mb-4">
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input type="text" id="featureSearchInput" oninput="filterFeatureCards(this.value)" placeholder="Cari fitur (misal: mushola, upload foto, piket, santri, pelanggaran)..." class="w-full glass-input pl-9 pr-3.5 py-2.5 rounded-2xl text-xs focus:outline-none placeholder:text-slate-400">
+                    </div>
+                </div>
+
+                <!-- Features Grid -->
+                <div id="featuresListContainer" class="space-y-4">
+                    <!-- Group 1: Aktivitas & Keagamaan -->
+                    <div>
+                        <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-star text-amber-400 text-[10px]"></i> Aktivitas & Keagamaan
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div onclick="navigateToFeature('rekap')" class="feature-item glass-card p-3.5 rounded-2xl border border-white/70 dark:border-slate-800 hover:border-pink-400 dark:hover:border-pink-500/50 cursor-pointer transition-all hover:scale-[1.01] hover:shadow-md group flex items-start gap-3" data-name="checklist rutinitas harian jadwal kegiatan ibadah santri mandiri rekap">
+                                <div class="w-10 h-10 rounded-xl bg-pink-100 dark:bg-pink-950/60 text-pink-600 dark:text-pink-400 flex items-center justify-center text-base shrink-0 group-hover:scale-110 transition-transform">
+                                    <i class="fa-regular fa-calendar-check"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between">
+                                        <h5 class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-pink-600 transition-colors">Checklist Harian</h5>
+                                        <span class="text-[9px] px-1.5 py-0.5 rounded-md bg-pink-50 dark:bg-pink-900/30 text-pink-600 dark:text-pink-300 font-bold">Di Rekap</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Pantau & centang rutinitas harian dari shalat tahajjud, mengaji, hingga istirahat.</p>
+                                </div>
+                            </div>
+
+                            <div onclick="navigateToFeature('mushola')" class="feature-item glass-card p-3.5 rounded-2xl border border-white/70 dark:border-slate-800 hover:border-purple-400 dark:hover:border-purple-500/50 cursor-pointer transition-all hover:scale-[1.01] hover:shadow-md group flex items-start gap-3" data-name="presensi mushola shalat berjamaah subuh dzuhur ashar maghrib isya udzur haid masbuq">
+                                <div class="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center text-base shrink-0 group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-mosque"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between">
+                                        <h5 class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-purple-600 transition-colors">Presensi Mushola</h5>
+                                        <span class="text-[9px] px-1.5 py-0.5 rounded-md bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-300 font-bold">5 Waktu</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Absensi jamaah 5 waktu dengan status Hadir, Masbuq, Sakit, atau Udzur Syar'i (Haid).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Group 2: Manajemen Santri & Asrama -->
+                    <div>
+                        <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-users text-pink-500 text-[10px]"></i> Manajemen Santri & Asrama
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div onclick="navigateToFeature('santri')" class="feature-item glass-card p-3.5 rounded-2xl border border-white/70 dark:border-slate-800 hover:border-pink-400 dark:hover:border-pink-500/50 cursor-pointer transition-all hover:scale-[1.01] hover:shadow-md group flex items-start gap-3" data-name="data santriwati santri kamar biodata kontak wali whatsapp telepon">
+                                <div class="w-10 h-10 rounded-xl bg-pink-100 dark:bg-pink-950/60 text-pink-600 dark:text-pink-400 flex items-center justify-center text-base shrink-0 group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-users"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between">
+                                        <h5 class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-pink-600 transition-colors">Data Santriwati</h5>
+                                        <span class="text-[9px] px-1.5 py-0.5 rounded-md bg-pink-50 dark:bg-pink-900/30 text-pink-600 dark:text-pink-300 font-bold">Database</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Daftar santri, pembagian kamar, status hafalan & kontak wali.</p>
+                                </div>
+                            </div>
+
+                            <div onclick="navigateToFeature('piket')" class="feature-item glass-card p-3.5 rounded-2xl border border-white/70 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-500/50 cursor-pointer transition-all hover:scale-[1.01] hover:shadow-md group flex items-start gap-3" data-name="piket harian kebersihan asrama kamar dapur koridor tugas">
+                                <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center text-base shrink-0 group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-broom"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between">
+                                        <h5 class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-amber-600 transition-colors">Piket Harian</h5>
+                                        <span class="text-[9px] px-1.5 py-0.5 rounded-md bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-300 font-bold">Kebersihan</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Jadwal pembagian tugas piket kebersihan area asrama & checklist pengerjaan.</p>
+                                </div>
+                            </div>
+
+                            <div onclick="navigateToFeature('kedisiplinan')" class="feature-item glass-card p-3.5 rounded-2xl border border-white/70 dark:border-slate-800 hover:border-rose-400 dark:hover:border-rose-500/50 cursor-pointer transition-all hover:scale-[1.01] hover:shadow-md group flex items-start gap-3" data-name="pelanggaran kedisiplinan poin hukuman takzir konsekuensi santri tata tertib">
+                                <div class="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center text-base shrink-0 group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-scale-balanced"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between">
+                                        <h5 class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-rose-600 transition-colors">Kedisiplinan & Takzir</h5>
+                                        <span class="text-[9px] px-1.5 py-0.5 rounded-md bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-300 font-bold">Disiplin</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Pencatatan pelanggaran tata tertib dan status penyelesaian tugas edukatif/takzir.</p>
+                                </div>
+                            </div>
+
+                            <div onclick="navigateToFeature('pengumuman')" class="feature-item glass-card p-3.5 rounded-2xl border border-white/70 dark:border-slate-800 hover:border-sky-400 dark:hover:border-sky-500/50 cursor-pointer transition-all hover:scale-[1.01] hover:shadow-md group flex items-start gap-3" data-name="pengumuman mading informasi berita agenda kegiatan edaran">
+                                <div class="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center text-base shrink-0 group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-bullhorn"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between">
+                                        <h5 class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-sky-600 transition-colors">Papan Pengumuman</h5>
+                                        <span class="text-[9px] px-1.5 py-0.5 rounded-md bg-sky-50 dark:bg-sky-900/30 text-sky-600 dark:text-sky-300 font-bold">Informasi</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Papan edaran digital untuk agenda asrama, kajian rutin & maklumat pengasuh.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Group 3: Evaluasi & Profil -->
+                    <div>
+                        <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-chart-simple text-emerald-500 text-[10px]"></i> Analisis & Pengaturan
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div onclick="navigateToFeature('rekap')" class="feature-item glass-card p-3.5 rounded-2xl border border-white/70 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-500/50 cursor-pointer transition-all hover:scale-[1.01] hover:shadow-md group flex items-start gap-3" data-name="rekap evaluasi statistik laporan kehadiran grafik persentase checklist">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-base shrink-0 group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-chart-pie"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between">
+                                        <h5 class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-emerald-600 transition-colors">Rekap & Checklist</h5>
+                                        <span class="text-[9px] px-1.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-300 font-bold">Statistik</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Laporan statistik asrama lengkap beserta checklist rutinitas harian mandiri.</p>
+                                </div>
+                            </div>
+
+                            <div onclick="openProfileModal()" class="feature-item glass-card p-3.5 rounded-2xl border border-white/70 dark:border-slate-800 hover:border-purple-400 dark:hover:border-purple-500/50 cursor-pointer transition-all hover:scale-[1.01] hover:shadow-md group flex items-start gap-3" data-name="profil pengurus upload foto drag drop kompresi gambar avatar identitas whatsapp">
+                                <div class="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center text-base shrink-0 group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-user-gear"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between">
+                                        <h5 class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-purple-600 transition-colors">Profil & Upload Foto</h5>
+                                        <span class="text-[9px] px-1.5 py-0.5 rounded-md bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-300 font-bold">Foto 📸</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Ubah nama, jabatan, kontak & upload foto profil dengan fitur drag & drop kompresi otomatis.</p>
+                                </div>
+                            </div>
+
+                            <div onclick="toggleDarkMode();" class="feature-item glass-card p-3.5 rounded-2xl border border-white/70 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500/50 cursor-pointer transition-all hover:scale-[1.01] hover:shadow-md group flex items-start gap-3" data-name="tema tema warna dark mode light mode mode gelap terang tampilan">
+                                <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-base shrink-0 group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-moon"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between">
+                                        <h5 class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-indigo-600 transition-colors">Ganti Tema Tampilan</h5>
+                                        <span class="text-[9px] px-1.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 font-bold">Tema</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Beralih antara tema Soft Pastel Light yang cerah atau Dark Glass yang nyaman di mata.</p>
+                                </div>
+                            </div>
+
+                            <div onclick="toggleNotificationPanel()" class="feature-item glass-card p-3.5 rounded-2xl border border-white/70 dark:border-slate-800 hover:border-pink-400 dark:hover:border-pink-500/50 cursor-pointer transition-all hover:scale-[1.01] hover:shadow-md group flex items-start gap-3" data-name="notifikasi pengingat bell pesan peringatan jadwal santri sakit">
+                                <div class="w-10 h-10 rounded-xl bg-pink-100 dark:bg-pink-950/60 text-pink-600 dark:text-pink-400 flex items-center justify-center text-base shrink-0 group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-bell"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between">
+                                        <h5 class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-pink-600 transition-colors">Panel Notifikasi</h5>
+                                        <span class="text-[9px] px-1.5 py-0.5 rounded-md bg-pink-50 dark:bg-pink-900/30 text-pink-600 dark:text-pink-300 font-bold">Alert</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Pantau peringatan langsung jadwal shalat, santri yang sedang sakit, & piket tertunda.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Group 4: Aplikasi Offline -->
+                    <div>
+                        <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-link text-indigo-500 text-[10px]"></i> Aplikasi & Offline
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div onclick="installPWA()" class="feature-item glass-card p-3.5 rounded-2xl border border-white/70 dark:border-slate-800 hover:border-teal-400 dark:hover:border-teal-500/50 cursor-pointer transition-all hover:scale-[1.01] hover:shadow-md group flex items-start gap-3" data-name="install pwa aplikasi aplikasi hp android ios offline unduh">
+                                <div class="w-10 h-10 rounded-xl bg-teal-100 dark:bg-teal-950/60 text-teal-600 dark:text-teal-400 flex items-center justify-center text-base shrink-0 group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-mobile-screen-button"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between">
+                                        <h5 class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-teal-600 transition-colors">Install Aplikasi (PWA)</h5>
+                                        <span class="text-[9px] px-1.5 py-0.5 rounded-md bg-teal-50 dark:bg-teal-900/30 text-teal-600 dark:text-teal-300 font-bold">Offline</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Pasang di homescreen HP atau desktop, tetap dapat diakses saat internet offline.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Action Shortcuts -->
+                <div class="pt-4 mt-4 border-t border-slate-200/60 dark:border-slate-700/80 flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Aksi Cepat:</span>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button onclick="openSantriModal()" class="px-2.5 py-1 text-[11px] font-bold text-pink-600 dark:text-pink-300 glass-pill hover:bg-pink-50 dark:hover:bg-pink-950/50 rounded-xl border border-pink-200 dark:border-pink-800/60 transition">
+                            + Santri
+                        </button>
+                        <button onclick="openPiketModal()" class="px-2.5 py-1 text-[11px] font-bold text-amber-600 dark:text-amber-300 glass-pill hover:bg-amber-50 dark:hover:bg-amber-950/50 rounded-xl border border-amber-200 dark:border-amber-800/60 transition">
+                            + Piket
+                        </button>
+                        <button onclick="openPengumumanModal()" class="px-2.5 py-1 text-[11px] font-bold text-sky-600 dark:text-sky-300 glass-pill hover:bg-sky-50 dark:hover:bg-sky-950/50 rounded-xl border border-sky-200 dark:border-sky-800/60 transition">
+                            + Pengumuman
+                        </button>
+                        <button onclick="openHukumanModal()" class="px-2.5 py-1 text-[11px] font-bold text-rose-600 dark:text-rose-300 glass-pill hover:bg-rose-50 dark:hover:bg-rose-950/50 rounded-xl border border-rose-200 dark:border-rose-800/60 transition">
+                            + Pelanggaran
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- PWA MOBILE BOTTOM NAVIGATION BAR -->
@@ -853,258 +1079,16 @@
                 <i class="fa-solid fa-broom text-base"></i>
                 <span class="text-[9px] mt-0.5 tracking-tight">Piket</span>
             </button>
-            <button onclick="switchTab('rekap')" id="bnav-rekap" class="bnav-btn py-1.5 px-0.5 rounded-2xl flex flex-col items-center justify-center text-pink-600 dark:text-pink-400 font-bold bg-pink-100/60 dark:bg-pink-950/40 transition-all">
+            <button onclick="switchTab('rekap')" id="bnav-rekap" class="bnav-btn py-1.5 px-0.5 rounded-2xl flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 font-medium transition-all">
                 <i class="fa-solid fa-chart-pie text-base"></i>
-                <span class="text-[9px] mt-0.5 tracking-tight font-bold">Rekap</span>
+                <span class="text-[9px] mt-0.5 tracking-tight">Rekap</span>
             </button>
-            <button onclick="openAllFeaturesModal()" id="bnav-menu" class="bnav-btn py-1.5 px-0.5 rounded-2xl flex flex-col items-center justify-center text-purple-600 dark:text-purple-400 font-bold transition-all hover:bg-purple-100/50 dark:hover:bg-purple-950/40">
+            <button onclick="switchTab('menu')" id="bnav-menu" class="bnav-btn py-1.5 px-0.5 rounded-2xl flex flex-col items-center justify-center text-pink-600 dark:text-pink-400 font-bold bg-pink-100/60 dark:bg-pink-950/40 transition-all">
                 <i class="fa-solid fa-table-cells-large text-base"></i>
                 <span class="text-[9px] mt-0.5 tracking-tight font-bold">Menu</span>
             </button>
         </div>
     </nav>
-
-    <!-- MODAL SEMUA FITUR APLIKASI (APP FEATURES DIRECTORY) -->
-    <div id="modalAllFeatures" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-        <div class="glass-card rounded-3xl max-w-3xl w-full p-5 sm:p-7 shadow-2xl border border-white/90 dark:border-slate-700 my-auto max-h-[92vh] flex flex-col">
-            <!-- Modal Header -->
-            <div class="flex justify-between items-start mb-4 pb-3 border-b border-slate-200/60 dark:border-slate-700/80">
-                <div>
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-purple-500 via-pink-500 to-indigo-500 flex items-center justify-center text-white shadow-md shadow-pink-500/20">
-                            <i class="fa-solid fa-table-cells-large text-lg"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-bold text-slate-900 dark:text-slate-100 text-base sm:text-lg flex items-center gap-2">
-                                Semua Fitur AsramaKu
-                                <span class="text-[10px] bg-pink-100 dark:bg-pink-950/80 text-pink-600 dark:text-pink-400 font-bold px-2 py-0.5 rounded-full border border-pink-200 dark:border-pink-800">12+ Modul</span>
-                            </h3>
-                            <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Navigasi lengkap & akses cepat ke seluruh layanan dan modul sistem asrama.</p>
-                        </div>
-                    </div>
-                </div>
-                <button onclick="closeAllFeaturesModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 w-9 h-9 rounded-2xl flex items-center justify-center hover:bg-slate-100/60 dark:hover:bg-slate-800 transition">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-
-            <!-- Search Bar & Filter -->
-            <div class="mb-4">
-                <div class="relative">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                    <input type="text" id="featureSearchInput" oninput="filterFeatureCards(this.value)" placeholder="Cari fitur (misal: mushola, upload foto, piket, santri, pelanggaran)..." class="w-full glass-input pl-9 pr-3.5 py-2.5 rounded-2xl text-xs focus:outline-none placeholder:text-slate-400">
-                </div>
-            </div>
-
-            <!-- Features Grid (Scrollable) -->
-            <div id="featuresListContainer" class="overflow-y-auto space-y-4 pr-1 flex-1 custom-scrollbar">
-                <!-- Group 1: Aktivitas & Keagamaan -->
-                <div>
-                    <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2 flex items-center gap-1.5">
-                        <i class="fa-solid fa-star text-amber-400 text-[10px]"></i> Aktivitas & Keagamaan
-                    </h4>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <!-- Feature: Checklist Harian -->
-                        <div onclick="navigateToFeature('jadwal')" class="feature-item glass-card p-3.5 rounded-2xl border border-white/70 dark:border-slate-800 hover:border-pink-400 dark:hover:border-pink-500/50 cursor-pointer transition-all hover:scale-[1.01] hover:shadow-md group flex items-start gap-3" data-name="checklist rutinitas harian jadwal kegiatan ibadah santri mandiri">
-                            <div class="w-10 h-10 rounded-xl bg-pink-100 dark:bg-pink-950/60 text-pink-600 dark:text-pink-400 flex items-center justify-center text-base shrink-0 group-hover:scale-110 transition-transform">
-                                <i class="fa-regular fa-calendar-check"></i>
-                            </div>
-                            <div class="flex-1 min-w-0">
-                                <div class="flex items-center justify-between">
-                                    <h5 class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-pink-600 transition-colors">Checklist Harian</h5>
-                                    <span class="text-[9px] px-1.5 py-0.5 rounded-md bg-pink-50 dark:bg-pink-900/30 text-pink-600 dark:text-pink-300 font-bold">Utama</span>
-                                </div>
-                                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Pantau & centang rutinitas harian dari shalat tahajjud, mengaji, hingga istirahat.</p>
-                            </div>
-                        </div>
-
-                        <!-- Feature: Presensi Mushola -->
-                        <div onclick="navigateToFeature('mushola')" class="feature-item glass-card p-3.5 rounded-2xl border border-white/70 dark:border-slate-800 hover:border-purple-400 dark:hover:border-purple-500/50 cursor-pointer transition-all hover:scale-[1.01] hover:shadow-md group flex items-start gap-3" data-name="presensi mushola shalat berjamaah subuh dzuhur ashar maghrib isya udzur haid masbuq">
-                            <div class="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center text-base shrink-0 group-hover:scale-110 transition-transform">
-                                <i class="fa-solid fa-mosque"></i>
-                            </div>
-                            <div class="flex-1 min-w-0">
-                                <div class="flex items-center justify-between">
-                                    <h5 class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-purple-600 transition-colors">Presensi Mushola</h5>
-                                    <span class="text-[9px] px-1.5 py-0.5 rounded-md bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-300 font-bold">5 Waktu</span>
-                                </div>
-                                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Absensi jamaah 5 waktu dengan status Hadir, Masbuq, Sakit, atau Udzur Syar'i (Haid).</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Group 2: Manajemen Santri & Asrama -->
-                <div>
-                    <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2 flex items-center gap-1.5">
-                        <i class="fa-solid fa-users text-pink-500 text-[10px]"></i> Manajemen Santri & Asrama
-                    </h4>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <!-- Feature: Data Santriwati -->
-                        <div onclick="navigateToFeature('santri')" class="feature-item glass-card p-3.5 rounded-2xl border border-white/70 dark:border-slate-800 hover:border-pink-400 dark:hover:border-pink-500/50 cursor-pointer transition-all hover:scale-[1.01] hover:shadow-md group flex items-start gap-3" data-name="data santriwati santri kamar biodata kontak wali whatsapp telepon">
-                            <div class="w-10 h-10 rounded-xl bg-pink-100 dark:bg-pink-950/60 text-pink-600 dark:text-pink-400 flex items-center justify-center text-base shrink-0 group-hover:scale-110 transition-transform">
-                                <i class="fa-solid fa-users"></i>
-                            </div>
-                            <div class="flex-1 min-w-0">
-                                <div class="flex items-center justify-between">
-                                    <h5 class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-pink-600 transition-colors">Data Santriwati</h5>
-                                    <span class="text-[9px] px-1.5 py-0.5 rounded-md bg-pink-50 dark:bg-pink-900/30 text-pink-600 dark:text-pink-300 font-bold">Database</span>
-                                </div>
-                                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Daftar santri, pembagian kamar (Arofah, Mina, Madinah), status hafalan & kontak wali.</p>
-                            </div>
-                        </div>
-
-                        <!-- Feature: Piket Harian -->
-                        <div onclick="navigateToFeature('piket')" class="feature-item glass-card p-3.5 rounded-2xl border border-white/70 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-500/50 cursor-pointer transition-all hover:scale-[1.01] hover:shadow-md group flex items-start gap-3" data-name="piket harian kebersihan asrama kamar dapur koridor tugas">
-                            <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center text-base shrink-0 group-hover:scale-110 transition-transform">
-                                <i class="fa-solid fa-broom"></i>
-                            </div>
-                            <div class="flex-1 min-w-0">
-                                <div class="flex items-center justify-between">
-                                    <h5 class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-amber-600 transition-colors">Piket Harian</h5>
-                                    <span class="text-[9px] px-1.5 py-0.5 rounded-md bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-300 font-bold">Kebersihan</span>
-                                </div>
-                                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Jadwal pembagian tugas piket kebersihan area asrama & checklist pengerjaan.</p>
-                            </div>
-                        </div>
-
-                        <!-- Feature: Catatan Pelanggaran -->
-                        <div onclick="navigateToFeature('kedisiplinan')" class="feature-item glass-card p-3.5 rounded-2xl border border-white/70 dark:border-slate-800 hover:border-rose-400 dark:hover:border-rose-500/50 cursor-pointer transition-all hover:scale-[1.01] hover:shadow-md group flex items-start gap-3" data-name="pelanggaran kedisiplinan poin hukuman takzir konsekuensi santri tata tertib">
-                            <div class="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center text-base shrink-0 group-hover:scale-110 transition-transform">
-                                <i class="fa-solid fa-scale-balanced"></i>
-                            </div>
-                            <div class="flex-1 min-w-0">
-                                <div class="flex items-center justify-between">
-                                    <h5 class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-rose-600 transition-colors">Kedisiplinan & Takzir</h5>
-                                    <span class="text-[9px] px-1.5 py-0.5 rounded-md bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-300 font-bold">Disiplin</span>
-                                </div>
-                                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Pencatatan pelanggaran tata tertib dan status penyelesaian tugas edukatif/takzir.</p>
-                            </div>
-                        </div>
-
-                        <!-- Feature: Papan Pengumuman -->
-                        <div onclick="navigateToFeature('pengumuman')" class="feature-item glass-card p-3.5 rounded-2xl border border-white/70 dark:border-slate-800 hover:border-sky-400 dark:hover:border-sky-500/50 cursor-pointer transition-all hover:scale-[1.01] hover:shadow-md group flex items-start gap-3" data-name="pengumuman mading informasi berita agenda kegiatan edaran">
-                            <div class="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center text-base shrink-0 group-hover:scale-110 transition-transform">
-                                <i class="fa-solid fa-bullhorn"></i>
-                            </div>
-                            <div class="flex-1 min-w-0">
-                                <div class="flex items-center justify-between">
-                                    <h5 class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-sky-600 transition-colors">Papan Pengumuman</h5>
-                                    <span class="text-[9px] px-1.5 py-0.5 rounded-md bg-sky-50 dark:bg-sky-900/30 text-sky-600 dark:text-sky-300 font-bold">Informasi</span>
-                                </div>
-                                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Papan edaran digital untuk agenda asrama, kajian rutin & maklumat pengasuh.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Group 3: Evaluasi & Profil -->
-                <div>
-                    <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2 flex items-center gap-1.5">
-                        <i class="fa-solid fa-chart-simple text-emerald-500 text-[10px]"></i> Analisis & Pengaturan
-                    </h4>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <!-- Feature: Rekap Evaluasi -->
-                        <div onclick="navigateToFeature('rekap')" class="feature-item glass-card p-3.5 rounded-2xl border border-white/70 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-500/50 cursor-pointer transition-all hover:scale-[1.01] hover:shadow-md group flex items-start gap-3" data-name="rekap evaluasi statistik laporan kehadiran grafik persentase">
-                            <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-base shrink-0 group-hover:scale-110 transition-transform">
-                                <i class="fa-solid fa-chart-pie"></i>
-                            </div>
-                            <div class="flex-1 min-w-0">
-                                <div class="flex items-center justify-between">
-                                    <h5 class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-emerald-600 transition-colors">Rekap Evaluasi</h5>
-                                    <span class="text-[9px] px-1.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-300 font-bold">Statistik</span>
-                                </div>
-                                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Laporan visual persentase kehadiran shalat berjamaah & evaluasi bulanan.</p>
-                            </div>
-                        </div>
-
-                        <!-- Feature: Profil & Upload Foto Pengurus -->
-                        <div onclick="openFeatureProfile()" class="feature-item glass-card p-3.5 rounded-2xl border border-white/70 dark:border-slate-800 hover:border-purple-400 dark:hover:border-purple-500/50 cursor-pointer transition-all hover:scale-[1.01] hover:shadow-md group flex items-start gap-3" data-name="profil pengurus upload foto drag drop kompresi gambar avatar identitas whatsapp">
-                            <div class="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center text-base shrink-0 group-hover:scale-110 transition-transform">
-                                <i class="fa-solid fa-user-gear"></i>
-                            </div>
-                            <div class="flex-1 min-w-0">
-                                <div class="flex items-center justify-between">
-                                    <h5 class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-purple-600 transition-colors">Profil & Upload Foto</h5>
-                                    <span class="text-[9px] px-1.5 py-0.5 rounded-md bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-300 font-bold">Baru 📸</span>
-                                </div>
-                                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Ubah nama, jabatan, kontak & upload foto profil dengan fitur drag & drop kompresi otomatis.</p>
-                            </div>
-                        </div>
-
-                        <!-- Feature: Mode Tampilan Dark/Light -->
-                        <div onclick="toggleDarkMode();" class="feature-item glass-card p-3.5 rounded-2xl border border-white/70 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500/50 cursor-pointer transition-all hover:scale-[1.01] hover:shadow-md group flex items-start gap-3" data-name="tema tema warna dark mode light mode mode gelap terang tampilan">
-                            <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-base shrink-0 group-hover:scale-110 transition-transform">
-                                <i class="fa-solid fa-moon"></i>
-                            </div>
-                            <div class="flex-1 min-w-0">
-                                <div class="flex items-center justify-between">
-                                    <h5 class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-indigo-600 transition-colors">Ganti Tema Tampilan</h5>
-                                    <span class="text-[9px] px-1.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 font-bold">Tema</span>
-                                </div>
-                                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Beralih antara tema Soft Pastel Light yang cerah atau Dark Glass yang nyaman di mata.</p>
-                            </div>
-                        </div>
-
-                        <!-- Feature: Panel Notifikasi -->
-                        <div onclick="openFeatureNotif()" class="feature-item glass-card p-3.5 rounded-2xl border border-white/70 dark:border-slate-800 hover:border-pink-400 dark:hover:border-pink-500/50 cursor-pointer transition-all hover:scale-[1.01] hover:shadow-md group flex items-start gap-3" data-name="notifikasi pengingat bell pesan peringatan jadwal santri sakit">
-                            <div class="w-10 h-10 rounded-xl bg-pink-100 dark:bg-pink-950/60 text-pink-600 dark:text-pink-400 flex items-center justify-center text-base shrink-0 group-hover:scale-110 transition-transform">
-                                <i class="fa-solid fa-bell"></i>
-                            </div>
-                            <div class="flex-1 min-w-0">
-                                <div class="flex items-center justify-between">
-                                    <h5 class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-pink-600 transition-colors">Panel Notifikasi</h5>
-                                    <span class="text-[9px] px-1.5 py-0.5 rounded-md bg-pink-50 dark:bg-pink-900/30 text-pink-600 dark:text-pink-300 font-bold">Alert</span>
-                                </div>
-                                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Pantau peringatan langsung jadwal shalat, santri yang sedang sakit, & piket tertunda.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Group 4: Integrasi & Aplikasi Lain -->
-                <div>
-                    <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2 flex items-center gap-1.5">
-                        <i class="fa-solid fa-link text-indigo-500 text-[10px]"></i> Integrasi & Aplikasi Terhubung
-                    </h4>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <!-- Feature: Install PWA -->
-                        <div onclick="installPWA(); closeAllFeaturesModal();" class="feature-item glass-card p-3.5 rounded-2xl border border-white/70 dark:border-slate-800 hover:border-teal-400 dark:hover:border-teal-500/50 cursor-pointer transition-all hover:scale-[1.01] hover:shadow-md group flex items-start gap-3" data-name="install pwa aplikasi aplikasi hp android ios offline unduh">
-                            <div class="w-10 h-10 rounded-xl bg-teal-100 dark:bg-teal-950/60 text-teal-600 dark:text-teal-400 flex items-center justify-center text-base shrink-0 group-hover:scale-110 transition-transform">
-                                <i class="fa-solid fa-mobile-screen-button"></i>
-                            </div>
-                            <div class="flex-1 min-w-0">
-                                <div class="flex items-center justify-between">
-                                    <h5 class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-teal-600 transition-colors">Install Aplikasi (PWA)</h5>
-                                    <span class="text-[9px] px-1.5 py-0.5 rounded-md bg-teal-50 dark:bg-teal-900/30 text-teal-600 dark:text-teal-300 font-bold">Offline</span>
-                                </div>
-                                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Pasang di homescreen HP atau desktop, tetap dapat diakses saat internet offline.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Modal Footer: Quick Action Shortcuts -->
-            <div class="pt-3.5 mt-3 border-t border-slate-200/60 dark:border-slate-700/80 flex flex-wrap items-center justify-between gap-2">
-                <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Aksi Cepat:</span>
-                <div class="flex flex-wrap items-center gap-1.5">
-                    <button onclick="closeAllFeaturesModal(); openSantriModal();" class="px-2.5 py-1 text-[11px] font-bold text-pink-600 dark:text-pink-300 glass-pill hover:bg-pink-50 dark:hover:bg-pink-950/50 rounded-xl border border-pink-200 dark:border-pink-800/60 transition">
-                        + Santri
-                    </button>
-                    <button onclick="closeAllFeaturesModal(); openPiketModal();" class="px-2.5 py-1 text-[11px] font-bold text-amber-600 dark:text-amber-300 glass-pill hover:bg-amber-50 dark:hover:bg-amber-950/50 rounded-xl border border-amber-200 dark:border-amber-800/60 transition">
-                        + Piket
-                    </button>
-                    <button onclick="closeAllFeaturesModal(); openPengumumanModal();" class="px-2.5 py-1 text-[11px] font-bold text-sky-600 dark:text-sky-300 glass-pill hover:bg-sky-50 dark:hover:bg-sky-950/50 rounded-xl border border-sky-200 dark:border-sky-800/60 transition">
-                        + Pengumuman
-                    </button>
-                    <button onclick="closeAllFeaturesModal(); openHukumanModal();" class="px-2.5 py-1 text-[11px] font-bold text-rose-600 dark:text-rose-300 glass-pill hover:bg-rose-50 dark:hover:bg-rose-950/50 rounded-xl border border-rose-200 dark:border-rose-800/60 transition">
-                        + Pelanggaran
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <!-- MODAL TAMBAH SANTRIWATI -->
     <div id="modalSantri" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-md z-50 flex items-center justify-center p-4">
@@ -4220,24 +4204,17 @@
             if (statHukumanElem) statHukumanElem.innerText = `${pendingHukuman} Santri`;
         }
 
-        // --- ALL FEATURES DIRECTORY MODAL ---
+        // --- ALL FEATURES DIRECTORY TAB ---
         function openAllFeaturesModal() {
-            const modal = document.getElementById('modalAllFeatures');
-            if (modal) {
-                modal.classList.remove('hidden');
-                const search = document.getElementById('featureSearchInput');
-                if (search) {
-                    search.value = '';
-                    filterFeatureCards('');
-                    setTimeout(() => search.focus(), 150);
-                }
+            switchTab('menu');
+            const search = document.getElementById('featureSearchInput');
+            if (search) {
+                search.value = '';
+                filterFeatureCards('');
             }
         }
 
-        function closeAllFeaturesModal() {
-            const modal = document.getElementById('modalAllFeatures');
-            if (modal) modal.classList.add('hidden');
-        }
+        function closeAllFeaturesModal() {}
 
         function navigateToFeature(tabName) {
             closeAllFeaturesModal();
@@ -4269,8 +4246,9 @@
         }
 
         // Lazy Tab Rendering Tracker (Hanya render tab saat pertama kali dibuka / berubah)
-        let currentActiveTab = 'rekap';
+        let currentActiveTab = 'menu';
         const dirtyTabs = {
+            menu: true,
             mushola: true,
             santri: true,
             piket: true,
@@ -4466,23 +4444,19 @@
             renderAdminProfileUI();
 
             // Cek hash URL untuk shortcut PWA (contoh: #mushola, #santri)
-            let initialTab = 'rekap';
+            let initialTab = 'menu';
             if (window.location.hash) {
                 const targetTab = window.location.hash.replace('#', '');
-                if (['jadwal', 'mushola', 'santri', 'piket', 'pengumuman', 'kedisiplinan', 'rekap'].includes(targetTab)) {
+                if (['menu', 'jadwal', 'mushola', 'santri', 'piket', 'pengumuman', 'kedisiplinan', 'rekap'].includes(targetTab)) {
                     initialTab = targetTab === 'jadwal' ? 'rekap' : targetTab;
                 }
             }
 
             // Lazy-render hanya tab yang sedang aktif terlebih dahulu
-            if (initialTab !== 'rekap') {
+            if (initialTab !== 'menu') {
                 switchTab(initialTab);
             } else {
-                ensureTabRendered('rekap');
-                if (typeof updateRekapStats === 'function') updateRekapStats();
-                if (loggedInUser && !window.location.hash) {
-                    openAllFeaturesModal();
-                }
+                ensureTabRendered('menu');
             }
 
             // Tunda inisialisasi non-kritis (notifikasi, badge nada, scheduler, cloud sync) ke idle time
