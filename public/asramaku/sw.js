@@ -1,5 +1,5 @@
 // AsramaKu Service Worker (PWA)
-const CACHE_NAME = 'asramaku-pwa-v5';
+const CACHE_NAME = 'asramaku-pwa-v6';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -7,7 +7,6 @@ const PRECACHE_ASSETS = [
   './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  'https://cdn.tailwindcss.com',
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
   'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap'
 ];
