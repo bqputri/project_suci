@@ -1980,6 +1980,7 @@
             renderAdminProfileUI();
             markAllTabsDirty();
             ensureTabRendered(currentActiveTab);
+            openAllFeaturesModal();
 
             showToast(existingUser
                 ? `Assalamu’alaikum, ${nama}! Masuk ke profil yang sudah ada 🌸`
@@ -4479,6 +4480,9 @@
             } else {
                 ensureTabRendered('rekap');
                 if (typeof updateRekapStats === 'function') updateRekapStats();
+                if (loggedInUser && !window.location.hash) {
+                    openAllFeaturesModal();
+                }
             }
 
             // Tunda inisialisasi non-kritis (notifikasi, badge nada, scheduler, cloud sync) ke idle time
