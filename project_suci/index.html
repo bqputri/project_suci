@@ -296,7 +296,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 items-center">
                 <!-- Logo & Brand Name -->
-                <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('jadwal')">
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('rekap')">
                     <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-pink-400 via-purple-300 to-indigo-300 flex items-center justify-center text-white shadow-lg shadow-pink-300/30 border border-white/60 transform rotate-3 hover:rotate-0 transition-transform">
                         <span class="text-xl">🌸</span>
                     </div>
@@ -481,9 +481,6 @@
             <button onclick="openAllFeaturesModal()" id="tab-all-features" class="tab-btn btn-bounce px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap bg-gradient-to-r from-purple-500 via-indigo-500 to-pink-500 text-white shadow-md shadow-purple-500/20 hover:opacity-95 transition-all">
                 <i class="fa-solid fa-table-cells-large"></i> Semua Fitur ✨
             </button>
-            <button onclick="switchTab('jadwal')" id="tab-jadwal" class="tab-btn btn-bounce px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow-md shadow-pink-500/20 transition-all">
-                <i class="fa-regular fa-calendar-check"></i> Checklist Harian
-            </button>
             <button onclick="switchTab('santri')" id="tab-santri" class="tab-btn btn-bounce px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap glass-pill text-slate-700 dark:text-slate-300 hover:bg-white/80 transition-all">
                 <i class="fa-solid fa-users text-pink-500"></i> Data Santriwati
             </button>
@@ -499,76 +496,12 @@
             <button onclick="switchTab('kedisiplinan')" id="tab-kedisiplinan" class="tab-btn btn-bounce px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap glass-pill text-slate-700 dark:text-slate-300 hover:bg-white/80 transition-all">
                 <i class="fa-solid fa-scale-balanced text-rose-500"></i> Pelanggaran
             </button>
-            <button onclick="switchTab('rekap')" id="tab-rekap" class="tab-btn btn-bounce px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap glass-pill text-slate-700 dark:text-slate-300 hover:bg-white/80 transition-all">
-                <i class="fa-solid fa-chart-pie text-emerald-500"></i> Rekap Evaluasi
+            <button onclick="switchTab('rekap')" id="tab-rekap" class="tab-btn btn-bounce px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow-md shadow-pink-500/20 transition-all">
+                <i class="fa-solid fa-chart-pie"></i> Rekap & Checklist
             </button>
         </div>
 
-        <!-- TAB CONTENT 1: Jadwal & Checklist Harian -->
-        <section id="content-jadwal" class="tab-content block space-y-5">
-            <!-- Profile Switcher for Multi-User Checklist (Aku & Teman) -->
-            <div class="glass-card p-4 rounded-3xl border border-pink-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-gradient-to-r from-pink-50/70 via-purple-50/50 to-pink-50/70 dark:from-pink-950/20 dark:via-purple-950/20 dark:to-pink-950/20">
-                <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5 shrink-0">
-                        <i class="fa-solid fa-users text-pink-500"></i> Profil Pengguna:
-                    </span>
-                    <div id="checklistUserList" class="flex flex-wrap items-center gap-1.5">
-                        <!-- Populated dynamically: Aku & Teman -->
-                    </div>
-                </div>
-                <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
-                    <button onclick="openAddChecklistUserModal()" class="btn-bounce px-3 py-1.5 rounded-xl text-xs font-bold glass-pill border border-pink-300 dark:border-pink-700 text-pink-600 dark:text-pink-300 hover:bg-white/80 transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-user-plus text-[10px]"></i> + Tambah Teman
-                    </button>
-                    <button onclick="openAddJadwalModal()" class="btn-bounce px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow-md shadow-pink-500/20 hover:opacity-95 transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-plus text-[10px]"></i> + Tambah Kegiatan
-                    </button>
-                </div>
-            </div>
-
-            <div class="glass-card p-5 rounded-3xl border border-white/80 dark:border-slate-700 shadow-md flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                <div>
-                    <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
-                        <span>📋 Checklist Rutinitas Mandiri</span>
-                        <span id="badgeActiveChecklistUser" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-pink-100 dark:bg-pink-900/40 text-pink-700 dark:text-pink-300">Aku (Suci)</span>
-                    </h2>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Data checklist ini terisolasi per profil dan tidak akan mengubah checklist temanmu.</p>
-                </div>
-                <div class="flex items-center gap-3 glass-pill px-4 py-2 rounded-2xl border border-white/80 dark:border-slate-700 shadow-sm shrink-0">
-                    <span class="text-xs font-bold text-slate-600 dark:text-slate-300">Progres Mandiri:</span>
-                    <div class="w-28 bg-slate-200/80 dark:bg-slate-700 rounded-full h-2.5 overflow-hidden border border-white/40">
-                        <div id="dailyProgressBar" class="bg-gradient-to-r from-pink-400 to-purple-500 h-full transition-all duration-500" style="width: 0%"></div>
-                    </div>
-                    <span id="dailyProgressText" class="text-xs font-black text-pink-600 dark:text-pink-400">0%</span>
-                </div>
-            </div>
-
-            <!-- List Jadwal Harian -->
-            <div id="jadwalList" class="grid gap-3">
-                <!-- Dynamically Rendered -->
-            </div>
-
-            <!-- Quick Link / Shortcut ke Data Santriwati -->
-            <div class="glass-card p-4 rounded-3xl border border-pink-200/80 dark:border-slate-700 flex flex-col sm:flex-row items-center justify-between gap-3 bg-gradient-to-r from-pink-50/50 via-purple-50/30 to-pink-50/50 dark:from-slate-800/60 dark:to-slate-800/40 mt-2">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-pink-400 to-purple-500 text-white flex items-center justify-center text-lg shadow-sm">
-                        <i class="fa-solid fa-users"></i>
-                    </div>
-                    <div>
-                        <h4 class="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
-                            Data Santriwati Asrama
-                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-pink-100 dark:bg-pink-900/40 text-pink-600 dark:text-pink-300 font-bold">8 Santri Terdaftar</span>
-                        </h4>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Terurut rapi sesuai abjad nama (A-Z) dan tingkatan kelas.</p>
-                    </div>
-                </div>
-                <button onclick="switchTab('santri')" class="btn-bounce w-full sm:w-auto px-4 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 text-pink-600 dark:text-pink-300 hover:bg-pink-50 border border-pink-200 dark:border-pink-800 shadow-sm flex items-center justify-center gap-1.5 transition">
-                    Buka Data Santriwati <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                </button>
-            </div>
-        </section>
-
-        <!-- TAB CONTENT 2: DATA SANTRIWATI (DIPINDAH DI SEBELAH CHECKLIST HARIAN) -->
+        <!-- TAB CONTENT 2: DATA SANTRIWATI -->
         <section id="content-santri" class="tab-content hidden space-y-6">
             <div class="glass-card p-6 rounded-3xl border border-white/80 dark:border-slate-700 shadow-md">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
@@ -805,8 +738,8 @@
             </div>
         </section>
 
-        <!-- TAB CONTENT 7: REKAP EVALUASI -->
-        <section id="content-rekap" class="tab-content hidden space-y-6">
+        <!-- TAB CONTENT 7: REKAP EVALUASI & CHECKLIST HARIAN -->
+        <section id="content-rekap" class="tab-content block space-y-6">
             <div class="glass-card p-6 rounded-3xl border border-white/80 dark:border-slate-700 shadow-md space-y-6">
                 <div>
                     <h2 class="text-lg font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
@@ -857,16 +790,57 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Checklist Rutinitas Mandiri (Digabung ke Rekap) -->
+            <div class="space-y-5">
+                <!-- Profile Switcher for Multi-User Checklist (Aku & Teman) -->
+                <div class="glass-card p-4 rounded-3xl border border-pink-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-gradient-to-r from-pink-50/70 via-purple-50/50 to-pink-50/70 dark:from-pink-950/20 dark:via-purple-950/20 dark:to-pink-950/20">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5 shrink-0">
+                            <i class="fa-solid fa-users text-pink-500"></i> Profil Pengguna:
+                        </span>
+                        <div id="checklistUserList" class="flex flex-wrap items-center gap-1.5">
+                            <!-- Populated dynamically: Aku & Teman -->
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                        <button onclick="openAddChecklistUserModal()" class="btn-bounce px-3 py-1.5 rounded-xl text-xs font-bold glass-pill border border-pink-300 dark:border-pink-700 text-pink-600 dark:text-pink-300 hover:bg-white/80 transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-user-plus text-[10px]"></i> + Tambah Teman
+                        </button>
+                        <button onclick="openAddJadwalModal()" class="btn-bounce px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow-md shadow-pink-500/20 hover:opacity-95 transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus text-[10px]"></i> + Tambah Kegiatan
+                        </button>
+                    </div>
+                </div>
+
+                <div class="glass-card p-5 rounded-3xl border border-white/80 dark:border-slate-700 shadow-md flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                            <span>📋 Checklist Rutinitas Mandiri</span>
+                            <span id="badgeActiveChecklistUser" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-pink-100 dark:bg-pink-900/40 text-pink-700 dark:text-pink-300">Aku (Suci)</span>
+                        </h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Data checklist ini terisolasi per profil dan tidak akan mengubah checklist temanmu.</p>
+                    </div>
+                    <div class="flex items-center gap-3 glass-pill px-4 py-2 rounded-2xl border border-white/80 dark:border-slate-700 shadow-sm shrink-0">
+                        <span class="text-xs font-bold text-slate-600 dark:text-slate-300">Progres Mandiri:</span>
+                        <div class="w-28 bg-slate-200/80 dark:bg-slate-700 rounded-full h-2.5 overflow-hidden border border-white/40">
+                            <div id="dailyProgressBar" class="bg-gradient-to-r from-pink-400 to-purple-500 h-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <span id="dailyProgressText" class="text-xs font-black text-pink-600 dark:text-pink-400">0%</span>
+                    </div>
+                </div>
+
+                <!-- List Jadwal Harian -->
+                <div id="jadwalList" class="grid gap-3">
+                    <!-- Dynamically Rendered -->
+                </div>
+            </div>
         </section>
     </main>
 
     <!-- PWA MOBILE BOTTOM NAVIGATION BAR -->
     <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/85 dark:bg-slate-900/90 backdrop-blur-2xl border-t border-white/60 dark:border-slate-800 shadow-[0_-8px_30px_rgba(0,0,0,0.06)] safe-bottom">
-        <div class="grid grid-cols-6 items-center max-w-lg mx-auto py-1 px-1">
-            <button onclick="switchTab('jadwal')" id="bnav-jadwal" class="bnav-btn py-1.5 px-0.5 rounded-2xl flex flex-col items-center justify-center text-pink-600 dark:text-pink-400 font-bold bg-pink-100/60 dark:bg-pink-950/40 transition-all">
-                <i class="fa-regular fa-calendar-check text-base"></i>
-                <span class="text-[9px] mt-0.5 tracking-tight font-bold">Checklist</span>
-            </button>
+        <div class="grid grid-cols-5 items-center max-w-lg mx-auto py-1 px-1">
             <button onclick="switchTab('santri')" id="bnav-santri" class="bnav-btn py-1.5 px-0.5 rounded-2xl flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 font-medium transition-all">
                 <i class="fa-solid fa-users text-base"></i>
                 <span class="text-[9px] mt-0.5 tracking-tight">Santri</span>
@@ -879,9 +853,9 @@
                 <i class="fa-solid fa-broom text-base"></i>
                 <span class="text-[9px] mt-0.5 tracking-tight">Piket</span>
             </button>
-            <button onclick="switchTab('rekap')" id="bnav-rekap" class="bnav-btn py-1.5 px-0.5 rounded-2xl flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 font-medium transition-all">
+            <button onclick="switchTab('rekap')" id="bnav-rekap" class="bnav-btn py-1.5 px-0.5 rounded-2xl flex flex-col items-center justify-center text-pink-600 dark:text-pink-400 font-bold bg-pink-100/60 dark:bg-pink-950/40 transition-all">
                 <i class="fa-solid fa-chart-pie text-base"></i>
-                <span class="text-[9px] mt-0.5 tracking-tight">Rekap</span>
+                <span class="text-[9px] mt-0.5 tracking-tight font-bold">Rekap</span>
             </button>
             <button onclick="openAllFeaturesModal()" id="bnav-menu" class="bnav-btn py-1.5 px-0.5 rounded-2xl flex flex-col items-center justify-center text-purple-600 dark:text-purple-400 font-bold transition-all hover:bg-purple-100/50 dark:hover:bg-purple-950/40">
                 <i class="fa-solid fa-table-cells-large text-base"></i>
@@ -4294,9 +4268,8 @@
         }
 
         // Lazy Tab Rendering Tracker (Hanya render tab saat pertama kali dibuka / berubah)
-        let currentActiveTab = 'jadwal';
+        let currentActiveTab = 'rekap';
         const dirtyTabs = {
-            jadwal: true,
             mushola: true,
             santri: true,
             piket: true,
@@ -4310,12 +4283,10 @@
         }
 
         function ensureTabRendered(tabName) {
+            if (tabName === 'jadwal') tabName = 'rekap';
             if (!dirtyTabs[tabName]) return;
             dirtyTabs[tabName] = false;
-            if (tabName === 'jadwal') {
-                if (typeof renderChecklistUserSelector === 'function') renderChecklistUserSelector();
-                if (typeof renderJadwal === 'function') renderJadwal();
-            } else if (tabName === 'mushola') {
+            if (tabName === 'mushola') {
                 if (typeof renderMusholaPresensi === 'function') renderMusholaPresensi();
             } else if (tabName === 'santri') {
                 if (typeof renderSantriTable === 'function') renderSantriTable();
@@ -4327,11 +4298,14 @@
                 if (typeof renderHukuman === 'function') renderHukuman();
             } else if (tabName === 'rekap') {
                 if (typeof renderRekap === 'function') renderRekap();
+                if (typeof renderChecklistUserSelector === 'function') renderChecklistUserSelector();
+                if (typeof renderJadwal === 'function') renderJadwal();
             }
         }
 
         // Tab Switching Logic
         function switchTab(tabName) {
+            if (tabName === 'jadwal') tabName = 'rekap';
             currentActiveTab = tabName;
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
             document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -4491,19 +4465,20 @@
             renderAdminProfileUI();
 
             // Cek hash URL untuk shortcut PWA (contoh: #mushola, #santri)
-            let initialTab = 'jadwal';
+            let initialTab = 'rekap';
             if (window.location.hash) {
                 const targetTab = window.location.hash.replace('#', '');
                 if (['jadwal', 'mushola', 'santri', 'piket', 'pengumuman', 'kedisiplinan', 'rekap'].includes(targetTab)) {
-                    initialTab = targetTab;
+                    initialTab = targetTab === 'jadwal' ? 'rekap' : targetTab;
                 }
             }
 
             // Lazy-render hanya tab yang sedang aktif terlebih dahulu
-            if (initialTab !== 'jadwal') {
+            if (initialTab !== 'rekap') {
                 switchTab(initialTab);
             } else {
-                ensureTabRendered('jadwal');
+                ensureTabRendered('rekap');
+                if (typeof updateRekapStats === 'function') updateRekapStats();
             }
 
             // Tunda inisialisasi non-kritis (notifikasi, badge nada, scheduler, cloud sync) ke idle time
